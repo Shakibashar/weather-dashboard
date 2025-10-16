@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Weather Dashboard</title>
+    <!-- 
+      NEW: Link to our external CSS stylesheet.
+      - rel="stylesheet": This attribute is required and specifies the relationship between the HTML document and the linked file. Here, it's a stylesheet.
+      - href="style.css": This specifies the path (hypertext reference) to the file. Since style.css is in the same folder as index.html, we only need the filename. This is called a "relative path".
+    -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+<body>
+  <header>
+    <h1>Live Weather Dashboard</h1>
+  </header>
+
+  <main>
+    <div class="main-layout">
+      <aside class="sidebar">
+        <section id="search-section">
+          <h2>Search for a City :</h2>
+      <form id="search-form">
+        <input type="text" id="search-input" placeholder="Enter a city name" />
+        <button type="submit" >Search</button>
+      </form>
+    </section>
+    <section id="history-section">
+      <h2>Search History</h2>
+
+      <div id="history-container">
+
+      </div>
+    </section>
+    </aside>
+
+    <div class="weather-display">
+    <div id="loader" class="loader hidden">Loading...</div>
+    <div id ="error-container" class="error-message hidden" aria-live="polite"></div>
+    
+
+    <section id="current-weather" class="current-weather-section">
+      <h2 id="city-name-date">City Name (Date)</h2>
+      <div class="weather-data">
+        <p id="temperature">Temperature: --</p>
+        <p id="humidity">Humidity: --</p>
+        <p id="wind-speed">Wind Speed: --</p>
+      </div>
+    </section>
+
+    <!-- 
+      NEW: The final section for our 5-day forecast.
+      It follows the same semantic pattern with a <section> and an <h2>.
+    -->
+    <section id="forecast" class="forecast-section">
+      <h2>5-Day Forecast</h2>
+      <!--
+        This is the crucial container element.
+        - It has an 'id' ("forecast-container") so our JavaScript can easily find it.
+        - It's currently empty because the forecast cards will be generated and
+          injected into this div by our script later on.
+        - The comment inside is a helpful note for developers and is ignored by the browser.
+      -->
+      <div id="forecast-container" class="forecast-cards-container">
+        <!-- Forecast cards will be dynamically inserted here by JavaScript -->
+      </div>
+    </section>
+    </div>
+    </div>
+  </main>
+
+  <!-- Our script tag remains at the very end of the body -->
+  <script src="script.js"></script>
+</body>
+</html>
